@@ -88,13 +88,13 @@ export default function TestimonialsSection() {
           </div>
         </div>
 
-        {/* Single Archival Monograph Plate (Pure Quote Stage) */}
+        {/* Single Archival Monograph Plate (Generous Pure Quote Stage) */}
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mt-8 border border-[#DDD4C7] bg-[#FAF9F6] px-6 py-10 shadow-[0_28px_64px_-38px_rgba(30,26,23,0.15)] sm:px-12 sm:py-12 md:mt-9 lg:px-16 lg:py-14"
+          className="relative mt-8 border border-[#DDD4C7] bg-[#FAF9F6] px-6 py-12 shadow-[0_28px_64px_-38px_rgba(30,26,23,0.15)] sm:px-12 sm:py-16 md:mt-9 lg:px-16 lg:py-20"
         >
           {/* Theme + Brass Ornamental Crest (Fixed Height via Grid Lock) */}
           <div className="mx-auto flex max-w-md items-center justify-center gap-4">
@@ -104,12 +104,12 @@ export default function TestimonialsSection() {
                 <span
                   key={`theme-sizer-${item.id}`}
                   aria-hidden="true"
-                  className="pointer-events-none invisible col-start-1 row-start-1 font-display text-base italic sm:text-lg"
+                  className="pointer-events-none invisible col-start-1 row-start-1 font-display text-lg italic sm:text-xl"
                 >
                   {item.theme}
                 </span>
               ))}
-              <span className="col-start-1 row-start-1 font-display text-base italic text-[#7C612F] sm:text-lg">
+              <span className="col-start-1 row-start-1 font-display text-lg italic text-[#7C612F] sm:text-xl">
                 {leadReview.theme}
               </span>
             </div>
@@ -117,23 +117,23 @@ export default function TestimonialsSection() {
           </div>
 
           {/* Editorial Quote Stage (Pixel-Locked Across All Reviews & Breakpoints) */}
-          <div className="relative mx-auto mt-6 flex max-w-[940px] items-center justify-between gap-6 sm:mt-8">
+          <div className="relative mx-auto mt-8 flex max-w-[1040px] items-center justify-between gap-6 sm:mt-10 lg:gap-10">
             {/* Desktop Left Flanking Arrow */}
             <button
               type="button"
               onClick={handlePrev}
               aria-label="Previous client perspective"
-              className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#5C2426]/20 bg-transparent text-[#5C2426] transition-all duration-300 hover:border-[#5C2426] hover:bg-[#5C2426] hover:text-[#FAF9F6] active:scale-[0.97] lg:inline-flex"
+              className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#5C2426]/20 bg-transparent text-[#5C2426] transition-all duration-300 hover:border-[#5C2426] hover:bg-[#5C2426] hover:text-[#FAF9F6] active:scale-[0.97] lg:inline-flex"
             >
-              <ArrowLeft size={16} weight="regular" />
+              <ArrowLeft size={17} weight="regular" />
             </button>
 
-            <div className="mx-auto grid w-full max-w-[46ch] items-center text-center">
+            <div className="mx-auto grid w-full max-w-[44ch] items-center text-center">
               {CLIENT_PERSPECTIVES.map((item) => (
                 <span
                   key={`quote-sizer-${item.id}`}
                   aria-hidden="true"
-                  className="pointer-events-none invisible col-start-1 row-start-1 select-none font-display text-[1.62rem] leading-[1.33] font-normal tracking-[-0.012em] sm:text-[2.05rem] lg:text-[2.3rem]"
+                  className="pointer-events-none invisible col-start-1 row-start-1 select-none font-display text-[1.75rem] leading-[1.34] font-normal tracking-[-0.012em] sm:text-[2.2rem] lg:text-[2.55rem]"
                 >
                   {item.summary}
                 </span>
@@ -148,7 +148,7 @@ export default function TestimonialsSection() {
                     exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -6 }}
                     transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   >
-                    <p className="font-display text-[1.62rem] leading-[1.33] font-normal tracking-[-0.012em] text-[#1E1A17] sm:text-[2.05rem] lg:text-[2.3rem]">
+                    <p className="font-display text-[1.75rem] leading-[1.34] font-normal tracking-[-0.012em] text-[#1E1A17] sm:text-[2.2rem] lg:text-[2.55rem]">
                       {leadReview.summary}
                     </p>
                   </motion.blockquote>
@@ -161,9 +161,9 @@ export default function TestimonialsSection() {
               type="button"
               onClick={handleNext}
               aria-label="Next client perspective"
-              className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#5C2426]/20 bg-transparent text-[#5C2426] transition-all duration-300 hover:border-[#5C2426] hover:bg-[#5C2426] hover:text-[#FAF9F6] active:scale-[0.97] lg:inline-flex"
+              className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#5C2426]/20 bg-transparent text-[#5C2426] transition-all duration-300 hover:border-[#5C2426] hover:bg-[#5C2426] hover:text-[#FAF9F6] active:scale-[0.97] lg:inline-flex"
             >
-              <ArrowRight size={16} weight="regular" />
+              <ArrowRight size={17} weight="regular" />
             </button>
           </div>
         </motion.div>
