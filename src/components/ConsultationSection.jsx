@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight, CheckCircle, CaretDown, EnvelopeSimple, MapPin, Phone } from '@phosphor-icons/react';
 import { STUDIO_INFO } from '../data/studioData';
+import { EASE_EXPO, HairlineDraw, MaskedReveal } from './ScrollPrimitives';
 
 const INITIAL_FORM = {
   fullName: '',
@@ -90,9 +91,11 @@ export default function ConsultationSection() {
               className="h-11 w-11 object-contain"
             />
 
-            <h2 className="font-display text-[2.35rem] leading-[1.08] font-normal tracking-[-0.01em] text-[#FAF9F6] sm:text-5xl">
-              Begin a thoughtful conversation about your space.
-            </h2>
+            <MaskedReveal>
+              <h2 className="font-display text-[2.35rem] leading-[1.08] font-normal tracking-[-0.01em] text-[#FAF9F6] sm:text-5xl">
+                Begin a thoughtful conversation about your space.
+              </h2>
+            </MaskedReveal>
 
             <p className="text-[15px] leading-[1.78] text-[#DFD5CE]">
               We welcome inquiries for full-home residential design, renovations, and curated
@@ -101,7 +104,11 @@ export default function ConsultationSection() {
             </p>
           </div>
 
-          <div className="mt-12 space-y-5 border-t border-[#FAF9F6]/15 pt-10">
+          <div className="relative mt-12 space-y-5 pt-10">
+            <HairlineDraw
+              delay={0.12}
+              className="absolute inset-x-0 top-0 h-[1px] bg-[#FAF9F6]/15"
+            />
             <div className="flex items-start gap-3">
               <MapPin
                 size={17}
@@ -177,7 +184,13 @@ export default function ConsultationSection() {
         </motion.div>
 
         {/* RIGHT OPEN WORKSPACE: Unboxed Alabaster Consultation Form */}
-        <div className="flex items-center bg-[#FAF9F6] px-6 py-20 sm:px-10 md:py-32 lg:col-span-7 lg:px-16 xl:px-20">
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, delay: 0.1, ease: EASE_EXPO }}
+          className="flex items-center bg-[#FAF9F6] px-6 py-20 sm:px-10 md:py-32 lg:col-span-7 lg:px-16 xl:px-20"
+        >
           <div className="w-full max-w-2xl">
             {submitted ? (
               <div role="status" aria-live="polite" className="py-8 text-left">
@@ -437,7 +450,7 @@ export default function ConsultationSection() {
               </form>
             )}
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

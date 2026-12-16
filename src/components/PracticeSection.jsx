@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { ArrowRight } from '@phosphor-icons/react';
 import { STUDIO_MEDIA } from '../data/media';
+import { EASE_EXPO, HairlineDraw, MaskedReveal, ParallaxCurtainImage } from './ScrollPrimitives';
 
 export default function PracticeSection() {
   const sectionRef = useRef(null);
@@ -22,39 +23,63 @@ export default function PracticeSection() {
     >
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 items-center gap-14 px-6 md:px-12 lg:grid-cols-12 lg:gap-20">
         {/* Left Studio Narrative */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="lg:col-span-6"
-        >
+        <div className="lg:col-span-6">
           {/* Eyebrow 1 of 2 total across the entire page */}
-          <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#5C2426]">
+          <motion.p
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -12 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.65, ease: EASE_EXPO }}
+            className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#5C2426]"
+          >
             The Practice
-          </p>
+          </motion.p>
 
-          <h2 className="mt-4 font-display text-[2.45rem] leading-[1.1] font-normal tracking-[-0.015em] text-[#1E1A17] sm:text-5xl lg:text-[3.35rem]">
-            Every residence reflects the person who{' '}
-            <span className="italic text-[#5C2426] pb-1 leading-[1.15]">lives</span> inside it.
-          </h2>
+          <MaskedReveal delay={0.05} className="mt-4">
+            <h2 className="font-display text-[2.45rem] leading-[1.1] font-normal tracking-[-0.015em] text-[#1E1A17] sm:text-5xl lg:text-[3.35rem]">
+              Every residence reflects the person who{' '}
+              <span className="italic text-[#5C2426] pb-1 leading-[1.15]">lives</span> inside it.
+            </h2>
+          </MaskedReveal>
 
-          <p className="mt-7 max-w-[54ch] text-[15.5px] leading-[1.75] text-[#3A332F]">
+          <motion.p
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: EASE_EXPO }}
+            className="mt-7 max-w-[54ch] text-[15.5px] leading-[1.75] text-[#3A332F]"
+          >
             Led by principal designer Celina Basagoitia in Miami, CB Interior Design works across
             both residential homes and select commercial interiors. Drawing on three decades of
             design experience, as noted by Celina in May 2024, the studio prioritizes attentive
             listening over imposing a single house style.
-          </p>
+          </motion.p>
 
-          <p className="mt-5 max-w-[54ch] text-[15.5px] leading-[1.75] text-[#554C46]">
+          <motion.p
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, delay: 0.18, ease: EASE_EXPO }}
+            className="mt-5 max-w-[54ch] text-[15.5px] leading-[1.75] text-[#554C46]"
+          >
             Whether blending treasured family furnishings into a refreshed living room, optimizing a
             Brickell condominium floor plan, or overseeing full-home specifications from drawings
             through delivery day, every decision balances craft, function, and your agreed budget.
-          </p>
+          </motion.p>
 
           {/* Unboxed Hairline Pillars */}
           <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
-            <div className="border-t border-[#CFC5B6] pt-5">
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.75, delay: 0.2, ease: EASE_EXPO }}
+              className="relative pt-5"
+            >
+              <HairlineDraw
+                delay={0.18}
+                className="absolute inset-x-0 top-0 h-[1px] bg-[#CFC5B6]"
+              />
               <h3 className="font-display text-2xl font-normal text-[#5C2426]">
                 Direct Principal Involvement
               </h3>
@@ -62,8 +87,18 @@ export default function PracticeSection() {
                 Repeated site visits, hands-on material curation, and personal supervision on
                 installation days.
               </p>
-            </div>
-            <div className="border-t border-[#CFC5B6] pt-5">
+            </motion.div>
+            <motion.div
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.75, delay: 0.28, ease: EASE_EXPO }}
+              className="relative pt-5"
+            >
+              <HairlineDraw
+                delay={0.26}
+                className="absolute inset-x-0 top-0 h-[1px] bg-[#CFC5B6]"
+              />
               <h3 className="font-display text-2xl font-normal text-[#5C2426]">
                 Budget-Aware Coordination
               </h3>
@@ -71,10 +106,16 @@ export default function PracticeSection() {
                 Selective refreshing when existing pieces work, paired with dependable contractor
                 and showroom alignment.
               </p>
-            </div>
+            </motion.div>
           </div>
 
-          <div className="mt-10">
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.75, delay: 0.3, ease: EASE_EXPO }}
+            className="mt-10"
+          >
             <a
               href="#consultation"
               className="btn-bronze-pill inline-flex min-h-[46px] w-full items-center justify-center gap-2.5 rounded-full bg-[#5C2426] px-8 py-3.5 text-[12px] font-semibold tracking-[0.14em] uppercase text-[#FAF9F6] shadow-[0_12px_28px_-10px_rgba(92,36,38,0.4)] transition-colors hover:bg-[#7C612F] hover:text-white active:scale-[0.98] sm:w-auto whitespace-nowrap"
@@ -82,8 +123,8 @@ export default function PracticeSection() {
               Schedule Consultation
               <ArrowRight size={15} weight="regular" aria-hidden="true" />
             </a>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
 
         {/* Right Tactile Material Studio Photograph */}
         <div className="lg:col-span-6">
@@ -92,13 +133,7 @@ export default function PracticeSection() {
             className="relative mx-auto max-w-xl will-change-transform lg:ml-auto lg:mr-0"
           >
             <div className="aspect-[3/4] w-full overflow-hidden border border-[#DAD1C4] bg-[#EFE9DF]">
-              <img
-                src={STUDIO_MEDIA.src}
-                alt={STUDIO_MEDIA.alt}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
+              <ParallaxCurtainImage src={STUDIO_MEDIA.src} alt={STUDIO_MEDIA.alt} />
             </div>
           </motion.div>
         </div>

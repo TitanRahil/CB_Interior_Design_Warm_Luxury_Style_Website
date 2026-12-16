@@ -1,14 +1,39 @@
-import { useState } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { useRef, useState } from 'react';
+import {
+  motion,
+  AnimatePresence,
+  useScroll,
+  useMotionValueEvent,
+  useReducedMotion,
+} from 'motion/react';
 import { ArrowRight, Check, MapPin } from '@phosphor-icons/react';
 import { DESIGN_DISCIPLINES, PROCESS_STAGES, SERVICE_AREAS } from '../data/studioData';
+import { EASE_EXPO, HairlineDraw, MaskedReveal } from './ScrollPrimitives';
 
 export default function ServicesAndProcessSection() {
   const [activeDisciplineId, setActiveDisciplineId] = useState(DESIGN_DISCIPLINES[0].id);
+  const [scrollStageIdx, setScrollStageIdx] = useState(0);
+  const [hoveredStageIdx, setHoveredStageIdx] = useState(null);
+  const processGridRef = useRef(null);
   const shouldReduceMotion = useReducedMotion();
 
   const activeDiscipline =
     DESIGN_DISCIPLINES.find((item) => item.id === activeDisciplineId) || DESIGN_DISCIPLINES[0];
+
+  const activeStageIdx = hoveredStageIdx !== null ? hoveredStageIdx : scrollStageIdx;
+
+  const { scrollYProgress: processProgress } = useScroll({
+    target: processGridRef,
+    offset: ['start 76%', 'end 58%'],
+  });
+
+  useMotionValueEvent(processProgress, 'change', (latest) => {
+    if (shouldReduceMotion) return;
+    const reached = latest >= 0.82 ? 3 : latest >= 0.54 ? 2 : latest >= 0.25 ? 1 : 0;
+    if (reached !== scrollStageIdx) {
+      setScrollStageIdx(reached);
+    }
+  });
 
   const handleDisciplineKeyDown = (event, idx) => {
     if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp' && event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') {
@@ -32,13 +57,21 @@ export default function ServicesAndProcessSection() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           {/* Left: Editorial Intro + Interactive Discipline List */}
           <div className="lg:col-span-5">
-            <h2 className="font-display text-[2.15rem] leading-[1.08] font-normal tracking-[-0.015em] text-[#1E1A17] sm:text-[2.65rem] lg:text-[2.85rem]">
-              From spatial drafting to final upholstery placement.
-            </h2>
-            <p className="mt-4 max-w-[44ch] text-[15px] leading-[1.68] text-[#554C46]">
+            <MaskedReveal>
+              <h2 className="font-display text-[2.15rem] leading-[1.08] font-normal tracking-[-0.015em] text-[#1E1A17] sm:text-[2.65rem] lg:text-[2.85rem]">
+                From spatial drafting to final upholstery placement.
+              </h2>
+            </MaskedReveal>
+            <motion.p
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.75, delay: 0.08, ease: EASE_EXPO }}
+              className="mt-4 max-w-[44ch] text-[15px] leading-[1.68] text-[#554C46]"
+            >
               Scope adapts to each residence, condominium, or commercial brief, guided by clear
               drawings, sample approvals, and trade oversight.
-            </p>
+            </motion.p>
 
             <div
               role="tablist"
@@ -147,63 +180,103 @@ export default function ServicesAndProcessSection() {
           </div>
         </div>
 
-        {/* Open Architectural 4-Bay Process Grid (Seamless Surface, Zero Box Gap) */}
-        <div className="mt-16 border-t border-[#DFD7CA] pt-14 md:mt-20">
+        {/* Open Architectural 4-Bay Process Grid with Scroll-Lit Progress Line */}
+        <div className="relative mt-16 pt-14 md:mt-20">
+          <HairlineDraw className="absolute inset-x-0 top-0 h-[1px] bg-[#DFD7CA]" />
           <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-            <h3 className="font-display text-3xl font-normal text-[#1E1A17] sm:text-[2.25rem]">
-              How Projects Typically{' '}
-              <span className="italic text-[#5C2426]">Unfold</span>
-            </h3>
+            <MaskedReveal>
+              <h3 className="font-display text-3xl font-normal text-[#1E1A17] sm:text-[2.25rem]">
+                How Projects Typically{' '}
+                <span className="italic text-[#5C2426]">Unfold</span>
+              </h3>
+            </MaskedReveal>
             <p className="text-[13.5px] text-[#554C46]">
               Tailored to the scope, timeline, and investment level of each commission.
             </p>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 divide-y divide-[#E4DDD2] border-y border-[#DFD7CA] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-[#E4DDD2]">
-            {PROCESS_STAGES.map((stage, idx) => (
-              <motion.div
-                key={stage.step}
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.5, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
-                className={`group flex flex-col justify-between bg-[#FFFFFF] px-5 py-8 transition-colors duration-300 hover:bg-[#FAF8F4] sm:px-7 sm:py-9 ${
-                  idx < 2 ? 'sm:border-b sm:border-[#E4DDD2] lg:border-b-0' : ''
-                } ${idx % 2 === 0 ? 'sm:border-r sm:border-[#E4DDD2] lg:border-r-0' : ''}`}
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-display font-lining text-[3rem] leading-none font-light text-[#7C612F] transition-colors duration-300 group-hover:text-[#5C2426]">
-                    {stage.step}
-                  </span>
-                  {idx < PROCESS_STAGES.length - 1 ? (
-                    <ArrowRight
-                      size={16}
-                      weight="light"
-                      className="hidden text-[#CBBFAE] transition-transform duration-300 group-hover:translate-x-1 group-hover:text-[#7C612F] lg:block"
-                      aria-hidden="true"
-                    />
-                  ) : (
-                    <span
-                      aria-hidden="true"
-                      className="hidden h-2 w-2 rounded-full bg-[#5C2426]/35 lg:block"
-                    />
-                  )}
-                </div>
+          <div
+            ref={processGridRef}
+            className="relative mt-10 grid grid-cols-1 divide-y divide-[#E4DDD2] border-y border-[#DFD7CA] sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x lg:divide-[#E4DDD2]"
+          >
+            {/* Scroll-driven top drafting progress bar (desktop lg+) */}
+            <motion.div
+              aria-hidden="true"
+              style={{
+                scaleX: shouldReduceMotion ? 1 : processProgress,
+                transformOrigin: '0% 50%',
+              }}
+              className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-[2px] bg-[#5C2426] lg:block will-change-transform"
+            />
 
-                <div className="mt-8">
-                  <div
-                    aria-hidden="true"
-                    className="mb-3.5 h-[1.5px] w-7 bg-[#5C2426]/45 transition-all duration-300 group-hover:w-11 group-hover:bg-[#5C2426]"
-                  />
-                  <h4 className="font-display text-[1.45rem] font-medium text-[#5C2426]">
-                    {stage.title}
-                  </h4>
-                  <p className="mt-2.5 text-[14px] leading-[1.68] text-[#554C46]">
-                    {stage.detail}
-                  </p>
-                </div>
-              </motion.div>
-            ))}
+            {PROCESS_STAGES.map((stage, idx) => {
+              const isLit = shouldReduceMotion ? true : idx <= activeStageIdx;
+              const isFocused = idx === activeStageIdx;
+              return (
+                <motion.div
+                  key={stage.step}
+                  onMouseEnter={() => setHoveredStageIdx(idx)}
+                  onMouseLeave={() => setHoveredStageIdx(null)}
+                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.7, delay: idx * 0.08, ease: EASE_EXPO }}
+                  className={`group flex flex-col justify-between px-5 py-8 transition-colors duration-300 hover:bg-[#FAF8F4] sm:px-7 sm:py-9 ${
+                    isFocused ? 'bg-[#FAF8F4]/70' : 'bg-[#FFFFFF]'
+                  } ${idx < 2 ? 'sm:border-b sm:border-[#E4DDD2] lg:border-b-0' : ''} ${
+                    idx % 2 === 0 ? 'sm:border-r sm:border-[#E4DDD2] lg:border-r-0' : ''
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <span
+                      className={`font-display font-lining text-[3rem] leading-none font-light transition-colors duration-300 ${
+                        isLit
+                          ? 'text-[#5C2426]'
+                          : 'text-[#8B7144]/75 group-hover:text-[#5C2426]'
+                      }`}
+                    >
+                      {stage.step}
+                    </span>
+                    {idx < PROCESS_STAGES.length - 1 ? (
+                      <ArrowRight
+                        size={16}
+                        weight="light"
+                        className={`hidden transition-all duration-300 lg:block ${
+                          isLit
+                            ? 'translate-x-0.5 text-[#7C612F]'
+                            : 'text-[#CBBFAE] group-hover:translate-x-1 group-hover:text-[#7C612F]'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className={`hidden h-2 w-2 rounded-full transition-colors duration-300 lg:block ${
+                          isLit ? 'bg-[#5C2426]' : 'bg-[#5C2426]/30'
+                        }`}
+                      />
+                    )}
+                  </div>
+
+                  <div className="mt-8">
+                    <div
+                      aria-hidden="true"
+                      className={`mb-3.5 h-[1.5px] transition-all duration-500 ${
+                        isLit
+                          ? 'w-11 bg-[#5C2426]'
+                          : 'w-7 bg-[#5C2426]/35 group-hover:w-11 group-hover:bg-[#5C2426]'
+                      }`}
+                    />
+                    <h4 className="font-display text-[1.45rem] font-medium text-[#5C2426]">
+                      {stage.title}
+                    </h4>
+                    <p className="mt-2.5 text-[14px] leading-[1.68] text-[#554C46]">
+                      {stage.detail}
+                    </p>
+                  </div>
+                </motion.div>
+              );
+            })}
           </div>
         </div>
 

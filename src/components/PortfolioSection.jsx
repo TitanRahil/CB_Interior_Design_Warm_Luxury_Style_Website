@@ -1,13 +1,10 @@
 import { useState, useMemo } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from '@phosphor-icons/react';
-import {
-  PORTFOLIO_FILTERS,
-  PORTFOLIO_PROJECTS,
-  ADDITIONAL_PORTFOLIO_NOTES,
-} from '../data/studioData';
+import { PORTFOLIO_FILTERS, PORTFOLIO_PROJECTS, ADDITIONAL_PORTFOLIO_NOTES } from '../data/studioData';
 import { PROJECT_MEDIA } from '../data/media';
 import ProjectModal from './ProjectModal';
+import { EASE_EXPO, HairlineDraw, MaskedReveal, ParallaxCurtainImage } from './ScrollPrimitives';
 
 const ASYMMETRIC_SPANS = [
   'md:col-span-7',
@@ -44,16 +41,24 @@ export default function PortfolioSection() {
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         {/* Clean vertical editorial header */}
         <div className="max-w-2xl">
-          <h2 className="font-display text-[2.45rem] leading-[1.06] font-normal tracking-[-0.015em] text-[#1E1A17] sm:text-5xl lg:text-[3.4rem]">
-            Spaces shaped for each client,{' '}
-            <span className="italic text-[#5C2426] pb-1 leading-[1.15]">never</span> a single
-            formula.
-          </h2>
-          <p className="mt-5 max-w-[58ch] text-[15.5px] leading-[1.72] text-[#554C46]">
+          <MaskedReveal>
+            <h2 className="font-display text-[2.45rem] leading-[1.06] font-normal tracking-[-0.015em] text-[#1E1A17] sm:text-5xl lg:text-[3.4rem]">
+              Spaces shaped for each client,{' '}
+              <span className="italic text-[#5C2426] pb-1 leading-[1.15]">never</span> a single
+              formula.
+            </h2>
+          </MaskedReveal>
+          <motion.p
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.75, delay: 0.08, ease: EASE_EXPO }}
+            className="mt-5 max-w-[58ch] text-[15.5px] leading-[1.72] text-[#554C46]"
+          >
             Across South Florida residences, oceanfront condominiums, and out-of-state commissions,
             every palette and material choice adapts to the architecture and the people who live
             there.
-          </p>
+          </motion.p>
         </div>
 
         {/* Interactive Style Filter Bar (single-line scroll rail on mobile) */}
@@ -115,19 +120,18 @@ export default function PortfolioSection() {
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className={`group flex flex-col ${colSpan}`}
                 >
-                  {/* Full-bleed edge-to-edge architectural photograph with hairline mat */}
+                  {/* Full-bleed architectural photograph with bottom-to-top curtain reveal + inner scroll parallax */}
                   <button
                     type="button"
                     onClick={() => setSelectedProject(project)}
                     aria-label={`Inspect project details for ${project.title}`}
                     className={`block w-full overflow-hidden border border-[#DDD4C7]/80 bg-[#EBE5DA] text-left focus-visible:outline-2 focus-visible:outline-[#5C2426] ${aspectClass}`}
                   >
-                    <img
+                    <ParallaxCurtainImage
                       src={media.src}
                       alt={media.alt}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                      delay={isAllMode && index % 2 === 1 ? 0.14 : 0}
+                      imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                     />
                   </button>
 
@@ -169,7 +173,8 @@ export default function PortfolioSection() {
                       </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#DED5C8] pt-4">
+                    <div className="relative flex flex-wrap items-center justify-between gap-3 pt-4">
+                      <HairlineDraw className="absolute inset-x-0 top-0 h-[1px] bg-[#DED5C8]" />
                       <span className="text-[12px] text-[#6B615A]">
                         {project.palette.map((item) => item.name).join(' · ')}
                       </span>
@@ -195,11 +200,14 @@ export default function PortfolioSection() {
         </motion.div>
 
         {/* Additional Houzz Portfolio Commissions: Soft Lighter Alabaster Cards */}
-        <div className="mt-24 border-t border-[#D8CFC2] pt-16 md:mt-32">
+        <div className="relative mt-24 pt-16 md:mt-32">
+          <HairlineDraw className="absolute inset-x-0 top-0 h-[1px] bg-[#D8CFC2]" />
           <div className="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <h3 className="font-display text-3xl font-normal text-[#1E1A17] sm:text-4xl">
-              Additional Houzz Commissions
-            </h3>
+            <MaskedReveal>
+              <h3 className="font-display text-3xl font-normal text-[#1E1A17] sm:text-4xl">
+                Additional Houzz Commissions
+              </h3>
+            </MaskedReveal>
             <p className="text-[13.5px] text-[#554C46]">
               Further documented residences and bath renovations from Celina’s Houzz profile.
             </p>
@@ -207,11 +215,15 @@ export default function PortfolioSection() {
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
             {ADDITIONAL_PORTFOLIO_NOTES.map((entry, idx) => (
-              <a
+              <motion.a
                 key={entry.title}
                 href={entry.houzzUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.18 }}
+                transition={{ duration: 0.75, delay: idx * 0.09, ease: EASE_EXPO }}
                 className="group flex flex-col justify-between border border-[#E2DAD0] bg-[#FAF9F6] p-7 transition-all duration-300 hover:border-[#7C612F]/45 hover:bg-[#FFFFFF] sm:p-9"
               >
                 <div>
@@ -234,7 +246,7 @@ export default function PortfolioSection() {
                 <span className="mt-7 inline-block border-t border-[#EAE2D6] pt-4 text-[12px] font-semibold tracking-[0.06em] uppercase text-[#5C2426] transition-colors group-hover:text-[#7C612F]">
                   View on Houzz
                 </span>
-              </a>
+              </motion.a>
             ))}
           </div>
         </div>

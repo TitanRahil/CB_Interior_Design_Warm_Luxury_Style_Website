@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from '@phosphor-icons/react';
 import { CLIENT_PERSPECTIVES, STUDIO_INFO } from '../data/studioData';
+import { EASE_EXPO, HairlineDraw, MaskedReveal } from './ScrollPrimitives';
 
 export default function TestimonialsSection() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -34,15 +35,18 @@ export default function TestimonialsSection() {
     >
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         {/* Editorial Header */}
-        <div className="flex flex-col justify-between gap-5 border-b border-[#D8CFC2] pb-6 md:flex-row md:items-end">
+        <div className="relative flex flex-col justify-between gap-5 pb-6 md:flex-row md:items-end">
+          <HairlineDraw className="absolute inset-x-0 bottom-0 h-[1px] bg-[#D8CFC2]" />
           <div className="max-w-2xl">
             {/* Eyebrow 2 of 2 total across the entire page */}
             <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#5C2426]">
               Client Perspectives
             </p>
-            <h2 className="mt-2.5 font-display text-[2.1rem] leading-[1.08] font-normal tracking-[-0.015em] text-[#1E1A17] sm:text-4xl lg:text-[2.75rem]">
-              Trusted for personal follow-through and budget clarity.
-            </h2>
+            <MaskedReveal delay={0.05} className="mt-2.5">
+              <h2 className="font-display text-[2.1rem] leading-[1.08] font-normal tracking-[-0.015em] text-[#1E1A17] sm:text-4xl lg:text-[2.75rem]">
+                Trusted for personal follow-through and budget clarity.
+              </h2>
+            </MaskedReveal>
           </div>
 
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3 self-start md:self-end">
@@ -279,7 +283,14 @@ export default function TestimonialsSection() {
         </motion.div>
 
         {/* Quiet Full-Width 20-Year Trade Collaboration Note */}
-        <div className="mt-8 grid grid-cols-1 items-baseline gap-4 border-t border-[#D8CFC2] pt-6 lg:grid-cols-12 lg:gap-12">
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.75, ease: EASE_EXPO }}
+          className="relative mt-8 grid grid-cols-1 items-baseline gap-4 pt-6 lg:grid-cols-12 lg:gap-12"
+        >
+          <HairlineDraw className="absolute inset-x-0 top-0 h-[1px] bg-[#D8CFC2]" />
           <div className="lg:col-span-4">
             <p className="text-[12px] font-semibold text-[#7C612F]">
               Twenty-Year Trade Endorsement
@@ -296,7 +307,7 @@ export default function TestimonialsSection() {
               to stone detail and seamless job-site coordination.”
             </p>
           </blockquote>
-        </div>
+        </motion.div>
 
         {/* Quiet Editorial Disclosure */}
         <p className="mt-5 text-[12px] text-[#5E544D]">

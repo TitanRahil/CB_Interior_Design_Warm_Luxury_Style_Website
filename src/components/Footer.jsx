@@ -1,9 +1,19 @@
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from '@phosphor-icons/react';
 import { STUDIO_INFO } from '../data/studioData';
+import { EASE_EXPO } from './ScrollPrimitives';
 
 export default function Footer() {
+  const shouldReduceMotion = useReducedMotion();
+
   return (
-    <footer className="border-t border-[#FAF9F6]/10 bg-[#1F1415] py-16 text-[#FAF9F6] md:py-20">
+    <motion.footer
+      initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.75, ease: EASE_EXPO }}
+      className="border-t border-[#FAF9F6]/10 bg-[#1F1415] py-16 text-[#FAF9F6] md:py-20"
+    >
       <div className="mx-auto max-w-[1400px] px-6 md:px-12">
         <div className="grid grid-cols-1 gap-10 border-b border-[#FAF9F6]/15 pb-12 md:grid-cols-12">
           <div className="flex items-center gap-5 md:col-span-5">
@@ -116,6 +126,6 @@ export default function Footer() {
           </p>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 }
