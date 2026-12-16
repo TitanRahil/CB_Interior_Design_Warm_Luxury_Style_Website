@@ -1,0 +1,30 @@
+{
+  "name": "cb-interior-design-celina",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.6",
+    "@fontsource/plus-jakarta-sans": "^5.2.6",
+    "@phosphor-icons/react": "^2.1.7",
+    "clsx": "^2.1.1",
+    "lenis": "^1.3.26",
+    "motion": "^12.23.24",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.11",
+    "@types/react": "^19.2.10",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.5.2",
+    "tailwindcss": "^4.1.11",
+    "vite": "^6.3.5"
+  }
+}
