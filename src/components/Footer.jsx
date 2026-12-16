@@ -10,7 +10,7 @@ export default function Footer() {
     <motion.footer
       initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.1 }}
+      viewport={{ once: true, amount: 0.02 }}
       transition={{ duration: 0.75, ease: EASE_EXPO }}
       className="border-t border-[#FAF9F6]/10 bg-[#1F1415] py-16 text-[#FAF9F6] md:py-20"
     >

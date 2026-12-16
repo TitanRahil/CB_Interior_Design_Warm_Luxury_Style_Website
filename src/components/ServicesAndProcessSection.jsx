@@ -65,7 +65,7 @@ export default function ServicesAndProcessSection() {
             <motion.p
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
+              viewport={{ once: true, amount: 0.02 }}
               transition={{ duration: 0.75, delay: 0.08, ease: EASE_EXPO }}
               className="mt-4 max-w-[44ch] text-[15px] leading-[1.68] text-[#554C46]"
             >
@@ -219,7 +219,7 @@ export default function ServicesAndProcessSection() {
                   onMouseLeave={() => setHoveredStageIdx(null)}
                   initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
                   whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: true, amount: 0.02 }}
                   transition={{ duration: 0.7, delay: idx * 0.08, ease: EASE_EXPO }}
                   className={`group flex flex-col justify-between px-5 py-8 transition-colors duration-300 hover:bg-[#FAF8F4] sm:px-7 sm:py-9 ${
                     isFocused ? 'bg-[#FAF8F4]/70' : 'bg-[#FFFFFF]'

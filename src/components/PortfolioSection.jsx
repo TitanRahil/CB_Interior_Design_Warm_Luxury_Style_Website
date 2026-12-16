@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
+import { motion, useReducedMotion } from 'motion/react';
 import { ArrowUpRight } from '@phosphor-icons/react';
 import { PORTFOLIO_FILTERS, PORTFOLIO_PROJECTS, ADDITIONAL_PORTFOLIO_NOTES } from '../data/studioData';
 import { PROJECT_MEDIA } from '../data/media';
@@ -51,7 +51,7 @@ export default function PortfolioSection() {
           <motion.p
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 0.02 }}
             transition={{ duration: 0.75, delay: 0.08, ease: EASE_EXPO }}
             className="mt-5 max-w-[58ch] text-[15.5px] leading-[1.72] text-[#554C46]"
           >
@@ -96,44 +96,47 @@ export default function PortfolioSection() {
         </div>
 
         {/* Unboxed Asymmetric Gallery Plates */}
-        <motion.div
-          layout={!shouldReduceMotion}
+        <div
+          key={activeFilter}
           className="mt-14 grid grid-cols-1 gap-x-10 gap-y-16 sm:mt-16 md:grid-cols-12 md:gap-y-24 lg:gap-x-16"
         >
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, index) => {
-              const media = PROJECT_MEDIA[project.id];
-              const colSpan = isAllMode
-                ? ASYMMETRIC_SPANS[index] || 'md:col-span-6'
-                : 'md:col-span-6';
-              const aspectClass = isAllMode
-                ? ASYMMETRIC_ASPECTS[index] || 'aspect-[4/3]'
-                : 'aspect-[4/3]';
+          {filteredProjects.map((project, index) => {
+            const media = PROJECT_MEDIA[project.id];
+            const colSpan = isAllMode
+              ? ASYMMETRIC_SPANS[index] || 'md:col-span-6'
+              : 'md:col-span-6';
+            const aspectClass = isAllMode
+              ? ASYMMETRIC_ASPECTS[index] || 'aspect-[4/3]'
+              : 'aspect-[4/3]';
 
-              return (
-                <motion.article
-                  key={project.id}
-                  layout={!shouldReduceMotion}
-                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.98 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className={`group flex flex-col ${colSpan}`}
+            return (
+              <motion.article
+                key={project.id}
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{
+                  duration: 0.5,
+                  delay: isAllMode ? (index % 2) * 0.08 : index * 0.06,
+                  ease: EASE_EXPO,
+                }}
+                className={`group flex flex-col ${colSpan}`}
+              >
+                {/* Full-bleed architectural photograph with bottom-to-top curtain reveal + inner scroll parallax */}
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  aria-label={`Inspect project details for ${project.title}`}
+                  className="relative block w-full text-left focus-visible:outline-2 focus-visible:outline-[#5C2426]"
                 >
-                  {/* Full-bleed architectural photograph with bottom-to-top curtain reveal + inner scroll parallax */}
-                  <button
-                    type="button"
-                    onClick={() => setSelectedProject(project)}
-                    aria-label={`Inspect project details for ${project.title}`}
-                    className={`block w-full overflow-hidden border border-[#DDD4C7]/80 bg-[#EBE5DA] text-left focus-visible:outline-2 focus-visible:outline-[#5C2426] ${aspectClass}`}
-                  >
-                    <ParallaxCurtainImage
-                      src={media.src}
-                      alt={media.alt}
-                      delay={isAllMode && index % 2 === 1 ? 0.14 : 0}
-                      imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-                    />
-                  </button>
+                  <ParallaxCurtainImage
+                    src={media.src}
+                    alt={media.alt}
+                    aspectClass={aspectClass}
+                    delay={isAllMode && index % 2 === 1 ? 0.14 : 0}
+                    frameClassName="border border-[#DDD4C7]/80 bg-[#EBE5DA]"
+                    imgClassName="transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
+                  />
+                </button>
 
                   {/* Open editorial metadata directly beneath photograph */}
                   <div className="mt-6 flex flex-1 flex-col justify-between gap-5">
@@ -196,8 +199,7 @@ export default function PortfolioSection() {
                 </motion.article>
               );
             })}
-          </AnimatePresence>
-        </motion.div>
+        </div>
 
         {/* Additional Houzz Portfolio Commissions: Soft Lighter Alabaster Cards */}
         <div className="relative mt-24 pt-16 md:mt-32">
@@ -222,7 +224,7 @@ export default function PortfolioSection() {
                 rel="noopener noreferrer"
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.18 }}
+                viewport={{ once: true, amount: 0.02 }}
                 transition={{ duration: 0.75, delay: idx * 0.09, ease: EASE_EXPO }}
                 className="group flex flex-col justify-between border border-[#E2DAD0] bg-[#FAF9F6] p-7 transition-all duration-300 hover:border-[#7C612F]/45 hover:bg-[#FFFFFF] sm:p-9"
               >

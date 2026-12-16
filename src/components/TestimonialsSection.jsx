@@ -92,7 +92,7 @@ export default function TestimonialsSection() {
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="relative mt-8 border border-[#DDD4C7] bg-[#FAF9F6] shadow-[0_28px_64px_-38px_rgba(30,26,23,0.15)] md:mt-9"
         >
@@ -286,7 +286,7 @@ export default function TestimonialsSection() {
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.75, ease: EASE_EXPO }}
           className="relative mt-8 grid grid-cols-1 items-baseline gap-4 pt-6 lg:grid-cols-12 lg:gap-12"
         >

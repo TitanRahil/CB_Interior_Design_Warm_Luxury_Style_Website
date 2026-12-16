@@ -27,7 +27,7 @@ export default function CredentialsStrip() {
               <motion.div
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
+                viewport={{ once: true, amount: 0.02 }}
                 transition={{ duration: 0.7, delay: idx * 0.07 + 0.08, ease: EASE_EXPO }}
                 className="mt-4"
               >

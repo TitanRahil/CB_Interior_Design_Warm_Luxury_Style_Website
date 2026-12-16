@@ -28,7 +28,7 @@ export default function PracticeSection() {
           <motion.p
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: -12 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.02 }}
             transition={{ duration: 0.65, ease: EASE_EXPO }}
             className="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#5C2426]"
           >
@@ -45,7 +45,7 @@ export default function PracticeSection() {
           <motion.p
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.02 }}
             transition={{ duration: 0.8, delay: 0.1, ease: EASE_EXPO }}
             className="mt-7 max-w-[54ch] text-[15.5px] leading-[1.75] text-[#3A332F]"
           >
@@ -58,7 +58,7 @@ export default function PracticeSection() {
           <motion.p
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.02 }}
             transition={{ duration: 0.8, delay: 0.18, ease: EASE_EXPO }}
             className="mt-5 max-w-[54ch] text-[15.5px] leading-[1.75] text-[#554C46]"
           >
@@ -72,7 +72,7 @@ export default function PracticeSection() {
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.02 }}
               transition={{ duration: 0.75, delay: 0.2, ease: EASE_EXPO }}
               className="relative pt-5"
             >
@@ -91,7 +91,7 @@ export default function PracticeSection() {
             <motion.div
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
+              viewport={{ once: true, amount: 0.02 }}
               transition={{ duration: 0.75, delay: 0.28, ease: EASE_EXPO }}
               className="relative pt-5"
             >
@@ -112,7 +112,7 @@ export default function PracticeSection() {
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.02 }}
             transition={{ duration: 0.75, delay: 0.3, ease: EASE_EXPO }}
             className="mt-10"
           >
@@ -132,9 +132,12 @@ export default function PracticeSection() {
             style={{ y: frameY }}
             className="relative mx-auto max-w-xl will-change-transform lg:ml-auto lg:mr-0"
           >
-            <div className="aspect-[3/4] w-full overflow-hidden border border-[#DAD1C4] bg-[#EFE9DF]">
-              <ParallaxCurtainImage src={STUDIO_MEDIA.src} alt={STUDIO_MEDIA.alt} />
-            </div>
+            <ParallaxCurtainImage
+              src={STUDIO_MEDIA.src}
+              alt={STUDIO_MEDIA.alt}
+              aspectClass="aspect-[3/4]"
+              frameClassName="border border-[#DAD1C4] bg-[#EFE9DF]"
+            />
           </motion.div>
         </div>
       </div>

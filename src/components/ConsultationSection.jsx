@@ -77,7 +77,7 @@ export default function ConsultationSection() {
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
           className="flex flex-col justify-between bg-[#3E282A] px-6 py-20 text-[#FAF9F6] sm:px-10 md:py-32 lg:col-span-5 lg:px-14 xl:px-16"
         >
@@ -187,7 +187,7 @@ export default function ConsultationSection() {
         <motion.div
           initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
+          viewport={{ once: true, amount: 0.02 }}
           transition={{ duration: 0.8, delay: 0.1, ease: EASE_EXPO }}
           className="flex items-center bg-[#FAF9F6] px-6 py-20 sm:px-10 md:py-32 lg:col-span-7 lg:px-16 xl:px-20"
         >
